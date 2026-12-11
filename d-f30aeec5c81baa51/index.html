@@ -36,6 +36,27 @@ button:hover{filter:brightness(1.2)}
 .cta{text-align:center;background:linear-gradient(135deg,#075985,#3730a3);border-radius:18px;padding:34px 24px;margin:20px 0}
 .cta h2{font-size:26px} .cta a{display:inline-block;background:#fff;color:#075985;font-weight:800;padding:14px 30px;border-radius:99px;text-decoration:none;margin-top:10px}
 footer{text-align:center;color:#64748b;font-size:13px;padding:20px}
+body{position:relative;overflow-x:hidden} body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0}
+body::before{width:420px;height:420px;background:#0284c7;top:-120px;left:-120px;animation:float1 9s ease-in-out infinite alternate}
+body::after{width:380px;height:380px;background:#6366f1;bottom:-140px;right:-100px;animation:float1 11s ease-in-out infinite alternate-reverse}
+@keyframes float1{from{transform:translateY(0)}to{transform:translateY(36px)}}
+.wrap{position:relative;z-index:1;perspective:1200px}
+.card{background:rgba(30,41,59,.72);backdrop-filter:blur(14px);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.card:hover{transform:translateY(-6px) rotateX(1.2deg);box-shadow:0 28px 56px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.25)}
+.prob{transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 10px 24px rgba(0,0,0,.35)} .prob:hover{transform:translateY(-5px) rotateX(2deg) rotateY(-1deg)}
+.hero h1{animation:rise .8s ease both} @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+button,.links a,.cta a{box-shadow:0 6px 0 rgba(0,0,0,.35),0 14px 26px rgba(0,0,0,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s}
+button:hover,.links a:hover,.cta a:hover{transform:translateY(-2px)} button:active,.links a:active,.cta a:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.avatar{box-shadow:0 16px 34px rgba(2,132,199,.5),inset 0 2px 6px rgba(255,255,255,.5)}
+.chat{box-shadow:inset 0 2px 18px rgba(0,0,0,.55);max-height:420px;overflow-y:auto}
+.chathead{display:flex;align-items:center;gap:10px;padding:10px 4px 14px;border-bottom:1px solid rgba(148,163,184,.2);margin-bottom:12px}
+.chatava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.online{color:#4ade80;font-size:12px} .time{display:block;font-size:11px;opacity:.65;margin-top:4px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#bae6fd;margin-right:3px;animation:blink 1s infinite} .typing span:nth-child(2){animation-delay:.2s} .typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chatinput{display:flex;gap:8px;margin-top:12px} .chatinput input{flex:1;background:#0b1220;border:1px solid rgba(148,163,184,.35);color:#e2e8f0;border-radius:99px;padding:12px 16px;font-size:15px;outline:none} .chatinput input:focus{border-color:#38bdf8}
+@media(max-width:640px){.card:hover,.prob:hover{transform:none}}
+
 </style></head><body><div class="wrap">
 <div class="top"><div class="brand"><a href="#about">Nayeem <span>Ahamed Abir</span></a></div>
 <div class="nav"><a href="#found">What I found</a><a href="#demo">Live demo</a><a href="#about">About me</a><a href="#next">Next step</a></div></div>
@@ -47,23 +68,39 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:20px}
 <div class="grid"><div class="prob"><span class="num">1</span><b>&#x27;Contact Us Today... Schedule A Free Demo&#x27; but no phone, email or form is shown in fetched text</b><p>Interested parking operators hit a dead end at the exact moment of intent.</p></div><div class="prob"><span class="num">2</span><b>No live chat / instant reply on the website</b><p>Visitors with a quick question must wait for a call or email reply, so ad and search traffic leaks to competitors who answer instantly.</p></div><div class="prob"><span class="num">3</span><b>No pricing shown despite &#x27;No Monthly Fees&#x27; headline</b><p>Buyers cannot tell total cost (per citation/device), so they defer instead of starting the free account.</p></div></div>
 <div class="fix"><b>✅ The fix I can build myself:</b> an instant AI assistant on your site that answers common questions day and night, takes the enquiry/booking request, and sends it straight to your team — plus a clearer path from your ads to that enquiry.</div></div>
 <div class="card" id="demo"><h2>💬 Try the assistant <span class="accent">demo</span></h2>
-<div class="chat" id="chat"><div class="msg bot">Hello! Welcome to Enforce Plus. Ask me about services, prices, or booking — I reply instantly, even after hours. 👋</div></div>
-<div class="btns"><button onclick="ask('What services do you offer?','I can list your services, prices and availability here, using only information you approve.')">🛠️ Services</button>
-<button onclick="ask('Can I book / get a quote?','Of course — I take the name, phone and preferred time, then send the request to your team immediately so nobody waits until morning.')">📅 Book / quote</button>
-<button onclick="ask('Are you open now?','I answer opening-hours and location questions instantly, 24/7 — including evenings and weekends when enquiries are usually lost.')">🕐 Opening hours</button></div>
+<div class="chathead"><div class="chatava">AI</div><div><b style="color:#fff">Enforce Plus Assistant</b><br><span class="online">● Online · replies instantly, 24/7</span></div></div>
+<div class="chat" id="chat"></div>
+<div class="btns">
+<button onclick="ask('What services do you offer?')">🛠️ Services</button>
+<button onclick="ask('How much does it cost?')">💰 Price / quote</button>
+<button onclick="ask('Can I book an appointment?')">📅 Booking</button>
+<button onclick="ask('Are you open now?')">🕐 Opening hours</button>
+<button onclick="ask('This is an emergency!')">🚨 Emergency</button></div>
+<div class="chatinput"><input id="chatbox" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">Send ➤</button></div>
 <p class="small">Demo only — sample replies. The live version uses your real services, prices and hours.</p></div>
 <div class="card" id="about"><h2>👋 About <span class="accent">Nayeem Ahamed Abir</span></h2>
 <div class="profile"><div class="avatar">NA</div><div style="flex:1;min-width:260px">
 <p style="margin-top:0"><b style="color:#fff;font-size:18px">Nayeem Ahamed Abir</b><br>AI Automation &amp; Digital Marketing Specialist — I help businesses turn website visitors and ad clicks into real enquiries with AI chatbots, smart automation and ads that convert.</p>
 <div class="skills"><span class="skill">🤖 AI Chatbots (Messenger / WhatsApp / Telegram)</span><span class="skill">⚙️ n8n Workflow Automation</span><span class="skill">🎯 Meta Ads</span><span class="skill">🔎 Google Ads</span><span class="skill">▶️ YouTube SEO</span><span class="skill">📈 Lead Generation</span><span class="skill">📱 Social Media Marketing</span></div>
-<div class="links"><a class="l-port" href="https://nayeemahamedabir.cv" target="_blank" rel="noopener">🌐 My Portfolio</a><a class="l-fiverr" href="https://www.fiverr.com/nayeemahamedabi" target="_blank" rel="noopener">Fiverr Profile</a><a class="l-linkedin" href="https://www.linkedin.com/in/nayeem-ahamed-abir-6b19a3445" target="_blank" rel="noopener">LinkedIn</a><a class="l-mail" href="mailto:nayeemahamedabir67@gmail.com">✉️ Email Me</a></div>
+<div class="links"><a class="l-port" href="#about">👋 About Me</a><a class="l-fiverr" href="https://www.fiverr.com/nayeemahamedabi" target="_blank" rel="noopener">Fiverr Profile</a><a class="l-linkedin" href="https://www.linkedin.com/in/nayeem-ahamed-abir-6b19a3445" target="_blank" rel="noopener">LinkedIn</a><a class="l-mail" href="mailto:nayeemahamedabir67@gmail.com">✉️ Email Me</a></div>
 </div></div></div>
 <div class="cta" id="next"><h2>🚀 Ready to stop losing after-hours enquiries?</h2>
 <p>Reply to my email and I will set this up for Enforce Plus with your real information. No long contract — start with this one assistant and see the enquiries it captures.</p>
 <a href="mailto:nayeemahamedabir67@gmail.com?subject=Demo%20for%20Enforce Plus">✉️ Reply &amp; Get Started</a></div>
-<footer>Private demo for Enforce Plus · Built by <a href="#about" style="color:#38bdf8">Nayeem Ahamed Abir</a> · <a href="https://nayeemahamedabir.cv" style="color:#38bdf8">nayeemahamedabir.cv</a></footer>
+<footer>Private demo for Enforce Plus · Built by <a href="#about" style="color:#38bdf8">Nayeem Ahamed Abir</a></footer>
 </div><script>
-function ask(q,a){var c=document.getElementById('chat');
-c.innerHTML+='<div class="msg user">'+q+'</div><div class="msg bot">'+a+'</div>';
-c.scrollIntoView({behavior:'smooth',block:'end'});}
+var BIZ="Enforce Plus";
+function now(){var d=new Date();return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+function addMsg(text,who){var c=document.getElementById('chat');var div=document.createElement('div');div.className='msg '+who;div.innerHTML=text+'<span class="time">'+now()+'</span>';c.appendChild(div);c.scrollTop=c.scrollHeight;return div;}
+function replyFor(q){q=q.toLowerCase();
+if(q.indexOf('emergency')>-1)return 'I understand this is urgent 🚨 I have marked your request as priority and sent it to the '+BIZ+' team right now. Please share your name, phone and address so they can call you back immediately.';
+if(q.indexOf('price')>-1||q.indexOf('cost')>-1||q.indexOf('quote')>-1||q.indexOf('much')>-1)return 'Happy to help with a quote 💰 Tell me what you need and your location, and I will pass it to the team for an exact price — no waiting until morning.';
+if(q.indexOf('book')>-1||q.indexOf('appointment')>-1)return 'Of course 📅 What day and time suits you? I will take your name and phone, confirm the booking request, and send it straight to the team.';
+if(q.indexOf('open')>-1||q.indexOf('hour')>-1||q.indexOf('when')>-1)return 'I answer opening-hours and location questions instantly, 24/7 🕐 — including evenings and weekends, when enquiries are usually lost.';
+if(q.indexOf('service')>-1||q.indexOf('offer')>-1||q.indexOf('do you')>-1)return 'Here is what '+BIZ+' can help with 🛠️ I can list services, guide you to the right option, and take your enquiry in under a minute. What do you need help with?';
+return 'Thanks for your message 👋 I have noted it for the '+BIZ+' team. In the live version I answer with their real services, prices and hours — and capture your name and phone so no enquiry is ever lost.';}
+function ask(q){addMsg(q,'user');var t=addMsg('<span class="typing"><span></span><span></span><span></span></span>','bot');
+setTimeout(function(){t.innerHTML=replyFor(q)+'<span class="time">'+now()+'</span>';document.getElementById('chat').scrollTop=99999;},900);}
+function sendMsg(){var b=document.getElementById('chatbox');var v=b.value.trim();if(!v)return;b.value='';ask(v);}
+addMsg('Hello! Welcome to '+BIZ+' 👋 Ask me about services, prices, booking or opening hours — I reply instantly, even after hours.','bot');
 </script></body></html>
