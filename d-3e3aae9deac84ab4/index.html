@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo for Lehigh Valley Cleaning Services — by Nayeem Ahamed Abir</title>
+<style>
+*{box-sizing:border-box} body{font-family:'Segoe UI',system-ui,Arial,sans-serif;margin:0;background:linear-gradient(160deg,#020617,#0f172a 55%,#082f49);color:#e2e8f0;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+.brand a{color:#fff;text-decoration:none;font-weight:800;font-size:19px} .brand span{color:#38bdf8}
+.nav a{color:#cbd5e1;text-decoration:none;margin-left:16px;font-size:14px} .nav a:hover{color:#38bdf8}
+.hero{text-align:center;padding:44px 10px 26px}
+.badge{display:inline-block;background:rgba(56,189,248,.15);border:1px solid #38bdf8;color:#7dd3fc;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,6vw,48px);margin:16px 0 8px;color:#fff} h1 .grad{background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#94a3b8;max-width:640px;margin:0 auto;font-size:17px}
+.byline{margin-top:14px;color:#cbd5e1} .byline a{color:#38bdf8;font-weight:700;text-decoration:none;border-bottom:1px dashed #38bdf8}
+.card{background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.2);border-radius:18px;padding:26px;margin:20px 0;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+h2{font-size:22px;color:#fff;margin:0 0 16px} h2 .accent{color:#38bdf8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.prob{background:#0b1220;border:1px solid rgba(248,113,113,.35);border-radius:14px;padding:18px}
+.prob .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#dc2626;color:#fff;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px}
+.prob b{color:#fca5a5;display:block;margin-bottom:6px} .prob p{color:#cbd5e1;font-size:14px;margin:0}
+.fix{background:linear-gradient(90deg,rgba(2,132,199,.25),rgba(99,102,241,.25));border:1px solid #38bdf8;border-radius:14px;padding:18px;margin-top:16px}
+.chat{background:#0b1220;border-radius:14px;padding:16px;min-height:150px}
+.msg{margin:8px 0;padding:11px 14px;border-radius:14px;max-width:85%;font-size:15px}
+.bot{background:#164e63;border-bottom-left-radius:4px} .user{background:#2563eb;margin-left:auto;border-bottom-right-radius:4px}
+.btns{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+button{background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff;border:0;border-radius:99px;padding:11px 18px;cursor:pointer;font-weight:600;font-size:14px}
+button:hover{filter:brightness(1.2)}
+.small{color:#94a3b8;font-size:13px}
+.profile{display:flex;gap:22px;flex-wrap:wrap}
+.avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#6366f1);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#fff;flex-shrink:0}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.skill{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.5);color:#bae6fd;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.links a{display:inline-block;margin:6px 8px 0 0;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700;font-size:14px}
+.l-fiverr{background:#1dbf73;color:#fff} .l-linkedin{background:#0a66c2;color:#fff} .l-port{background:linear-gradient(90deg,#0284c7,#6366f1);color:#fff} .l-mail{background:#334155;color:#fff}
+.cta{text-align:center;background:linear-gradient(135deg,#075985,#3730a3);border-radius:18px;padding:34px 24px;margin:20px 0}
+.cta h2{font-size:26px} .cta a{display:inline-block;background:#fff;color:#075985;font-weight:800;padding:14px 30px;border-radius:99px;text-decoration:none;margin-top:10px}
+footer{text-align:center;color:#64748b;font-size:13px;padding:20px}
+body{position:relative;overflow-x:hidden} body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0}
+body::before{width:420px;height:420px;background:#0284c7;top:-120px;left:-120px;animation:float1 9s ease-in-out infinite alternate}
+body::after{width:380px;height:380px;background:#6366f1;bottom:-140px;right:-100px;animation:float1 11s ease-in-out infinite alternate-reverse}
+@keyframes float1{from{transform:translateY(0)}to{transform:translateY(36px)}}
+.wrap{position:relative;z-index:1;perspective:1200px}
+.card{background:rgba(30,41,59,.72);backdrop-filter:blur(14px);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.card:hover{transform:translateY(-6px) rotateX(1.2deg);box-shadow:0 28px 56px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.25)}
+.prob{transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 10px 24px rgba(0,0,0,.35)} .prob:hover{transform:translateY(-5px) rotateX(2deg) rotateY(-1deg)}
+.hero h1{animation:rise .8s ease both} @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+button,.links a,.cta a{box-shadow:0 6px 0 rgba(0,0,0,.35),0 14px 26px rgba(0,0,0,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s}
+button:hover,.links a:hover,.cta a:hover{transform:translateY(-2px)} button:active,.links a:active,.cta a:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.avatar{box-shadow:0 16px 34px rgba(2,132,199,.5),inset 0 2px 6px rgba(255,255,255,.5)}
+.chat{box-shadow:inset 0 2px 18px rgba(0,0,0,.55);max-height:420px;overflow-y:auto}
+.chathead{display:flex;align-items:center;gap:10px;padding:10px 4px 14px;border-bottom:1px solid rgba(148,163,184,.2);margin-bottom:12px}
+.chatava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.online{color:#4ade80;font-size:12px} .time{display:block;font-size:11px;opacity:.65;margin-top:4px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#bae6fd;margin-right:3px;animation:blink 1s infinite} .typing span:nth-child(2){animation-delay:.2s} .typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chatinput{display:flex;gap:8px;margin-top:12px} .chatinput input{flex:1;background:#0b1220;border:1px solid rgba(148,163,184,.35);color:#e2e8f0;border-radius:99px;padding:12px 16px;font-size:15px;outline:none} .chatinput input:focus{border-color:#38bdf8}
+@media(max-width:640px){.card:hover,.prob:hover{transform:none}}
+
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><a href="#about">Nayeem <span>Ahamed Abir</span></a></div>
+<div class="nav"><a href="#found">What I found</a><a href="#demo">Live demo</a><a href="#about">About me</a><a href="#next">Next step</a></div></div>
+<div class="hero"><span class="badge">✦ Private demo prepared for one business</span>
+<h1>Lehigh Valley Cleaning Services,<br>meet your <span class="grad">24/7 AI assistant</span></h1>
+<p class="sub">I studied your website, found exactly where enquiries are leaking, and already built a working demo in your name — try it below.</p>
+<p class="byline">Prepared by <a href="#about">Nayeem Ahamed Abir</a> · AI Automation &amp; Digital Marketing Specialist</p></div>
+<div class="card" id="found"><h2>🔍 What I found on <span class="accent">your website</span></h2>
+<div class="grid"><div class="prob"><span class="num">1</span><b>The homepage pushes only &#x27;give us a call&#x27; — no instant chat or quick quote path visible</b><p>Facility managers comparing cleaners after hours cannot start a quote, so they move to the next company.</p></div><div class="prob"><span class="num">2</span><b>Your business contact email is a Gmail address, not your own domain</b><p>For companies handing you keys to their building, a domain email signals a more established, trustworthy operation.</p></div><div class="prob"><span class="num">3</span><b>A dense wall of text and generic &#x27;Picture&#x27; image labels, with no clear service packages or pricing guidance</b><p>Visitors cannot quickly see what is included or what it might cost, so enquiries stall.</p></div></div>
+<div class="fix"><b>✅ The fix I can build myself:</b> an instant AI assistant on your site that answers common questions day and night, takes the enquiry/booking request, and sends it straight to your team — plus a clearer path from your ads to that enquiry.</div></div>
+<div class="card" id="demo"><h2>💬 Try the assistant <span class="accent">demo</span></h2>
+<div class="chathead"><div class="chatava">AI</div><div><b style="color:#fff">Lehigh Valley Cleaning Services Assistant</b><br><span class="online">● Online · replies instantly, 24/7</span></div></div>
+<div class="chat" id="chat"></div>
+<div class="btns">
+<button onclick="ask('What services do you offer?')">🛠️ Services</button>
+<button onclick="ask('How much does it cost?')">💰 Price / quote</button>
+<button onclick="ask('Can I book an appointment?')">📅 Booking</button>
+<button onclick="ask('Are you open now?')">🕐 Opening hours</button>
+<button onclick="ask('This is an emergency!')">🚨 Emergency</button></div>
+<div class="chatinput"><input id="chatbox" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">Send ➤</button></div>
+<p class="small">Demo only — sample replies. The live version uses your real services, prices and hours.</p></div>
+<div class="card" id="about"><h2>👋 About <span class="accent">Nayeem Ahamed Abir</span></h2>
+<div class="profile"><div class="avatar">NA</div><div style="flex:1;min-width:260px">
+<p style="margin-top:0"><b style="color:#fff;font-size:18px">Nayeem Ahamed Abir</b><br>AI Automation &amp; Digital Marketing Specialist — I help businesses turn website visitors and ad clicks into real enquiries with AI chatbots, smart automation and ads that convert.</p>
+<div class="skills"><span class="skill">🤖 AI Chatbots (Messenger / WhatsApp / Telegram)</span><span class="skill">⚙️ n8n Workflow Automation</span><span class="skill">🎯 Meta Ads</span><span class="skill">🔎 Google Ads</span><span class="skill">▶️ YouTube SEO</span><span class="skill">📈 Lead Generation</span><span class="skill">📱 Social Media Marketing</span></div>
+<div class="links"><a class="l-port" href="#about">👋 About Me</a><a class="l-fiverr" href="https://www.fiverr.com/nayeemahamedabi" target="_blank" rel="noopener">Fiverr Profile</a><a class="l-linkedin" href="https://www.linkedin.com/in/nayeem-ahamed-abir-6b19a3445" target="_blank" rel="noopener">LinkedIn</a><a class="l-mail" href="mailto:nayeemahamedabir67@gmail.com">✉️ Email Me</a></div>
+</div></div></div>
+<div class="cta" id="next"><h2>🚀 Ready to stop losing after-hours enquiries?</h2>
+<p>Reply to my email and I will set this up for Lehigh Valley Cleaning Services with your real information. No long contract — start with this one assistant and see the enquiries it captures.</p>
+<a href="mailto:nayeemahamedabir67@gmail.com?subject=Demo%20for%20Lehigh Valley Cleaning Services">✉️ Reply &amp; Get Started</a></div>
+<footer>Private demo for Lehigh Valley Cleaning Services · Built by <a href="#about" style="color:#38bdf8">Nayeem Ahamed Abir</a></footer>
+</div><script>
+var BIZ="Lehigh Valley Cleaning Services";
+function now(){var d=new Date();return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+function addMsg(text,who){var c=document.getElementById('chat');var div=document.createElement('div');div.className='msg '+who;div.innerHTML=text+'<span class="time">'+now()+'</span>';c.appendChild(div);c.scrollTop=c.scrollHeight;return div;}
+function replyFor(q){q=q.toLowerCase();
+if(q.indexOf('emergency')>-1)return 'I understand this is urgent 🚨 I have marked your request as priority and sent it to the '+BIZ+' team right now. Please share your name, phone and address so they can call you back immediately.';
+if(q.indexOf('price')>-1||q.indexOf('cost')>-1||q.indexOf('quote')>-1||q.indexOf('much')>-1)return 'Happy to help with a quote 💰 Tell me what you need and your location, and I will pass it to the team for an exact price — no waiting until morning.';
+if(q.indexOf('book')>-1||q.indexOf('appointment')>-1)return 'Of course 📅 What day and time suits you? I will take your name and phone, confirm the booking request, and send it straight to the team.';
+if(q.indexOf('open')>-1||q.indexOf('hour')>-1||q.indexOf('when')>-1)return 'I answer opening-hours and location questions instantly, 24/7 🕐 — including evenings and weekends, when enquiries are usually lost.';
+if(q.indexOf('service')>-1||q.indexOf('offer')>-1||q.indexOf('do you')>-1)return 'Here is what '+BIZ+' can help with 🛠️ I can list services, guide you to the right option, and take your enquiry in under a minute. What do you need help with?';
+return 'Thanks for your message 👋 I have noted it for the '+BIZ+' team. In the live version I answer with their real services, prices and hours — and capture your name and phone so no enquiry is ever lost.';}
+function ask(q){addMsg(q,'user');var t=addMsg('<span class="typing"><span></span><span></span><span></span></span>','bot');
+setTimeout(function(){t.innerHTML=replyFor(q)+'<span class="time">'+now()+'</span>';document.getElementById('chat').scrollTop=99999;},900);}
+function sendMsg(){var b=document.getElementById('chatbox');var v=b.value.trim();if(!v)return;b.value='';ask(v);}
+addMsg('Hello! Welcome to '+BIZ+' 👋 Ask me about services, prices, booking or opening hours — I reply instantly, even after hours.','bot');
+</script></body></html>
